@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clip-encoder-gan"
+version = "0.1.0"
+description = "CLIP-conditioned image reconstruction, GAN, diffusion, VAE morphing, and style-transfer experiments."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.1",
+  "torchvision>=0.16",
+  "numpy>=1.24",
+  "pillow>=9.5",
+  "matplotlib>=3.7",
+  "tqdm>=4.65",
+  "pyyaml>=6.0",
+  "open_clip_torch>=2.20",
+]
+
+[project.optional-dependencies]
+edit = [
+  "diffusers>=0.27",
+  "transformers>=4.38",
+  "accelerate>=0.27",
+  "safetensors>=0.4",
+  "opencv-python-headless>=4.8",
+  "timm>=0.9",
+]
+dev = [
+  "pytest>=7.4",
+]
+
+[project.scripts]
+clip-decoder = "clip_encoder_gan.morph.decoder_train:main"
+clip-gan = "clip_encoder_gan.morph.gan_train:main"
+clip-diffusion = "clip_encoder_gan.morph.diffusion_train:main"
+vae-morph = "clip_encoder_gan.morph.vae_train:main"
+vq-ldm = "clip_encoder_gan.morph.vq_ldm_train:main"
+interior-controlnet = "clip_encoder_gan.edit.controlnet_interior:main"
+sdxl-style = "clip_encoder_gan.edit.sdxl_style:main"
+vgg-style = "clip_encoder_gan.edit.vgg_style:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

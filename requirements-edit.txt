@@ -1,0 +1,8 @@
+# Optional extras for interior ControlNet, SDXL img2img, and related map extractors.
+-r requirements.txt
+diffusers>=0.27
+transformers>=4.38
+accelerate>=0.27
+safetensors>=0.4
+opencv-python-headless>=4.8
+timm>=0.9

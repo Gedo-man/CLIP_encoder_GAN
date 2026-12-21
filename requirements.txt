@@ -1,0 +1,10 @@
+# Runtime dependencies matching pyproject.toml.
+# Style-transfer extras are listed in requirements-edit.txt.
+torch>=2.1
+torchvision>=0.16
+numpy>=1.24
+pillow>=9.5
+matplotlib>=3.7
+tqdm>=4.65
+pyyaml>=6.0
+open_clip_torch>=2.20

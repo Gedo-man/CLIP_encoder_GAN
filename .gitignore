@@ -1,0 +1,45 @@
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Datasets, weights, generated runs
+data/
+checkpoints/
+outputs/
+results/runs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Local caches
+.cache/
+huggingface/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+*~
