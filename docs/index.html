@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mixing images · Fall 2025 computer vision explorations</title>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header" data-header></header>
+  <main id="content" class="wrap">
+    <section class="hero">
+      <p class="kicker">Fall 2025 computer vision course project</p>
+      <h1>How do image models mix two objects?</h1>
+      <p class="lede">
+        This project started from a simple curiosity: generative models can invent pictures that look
+        like objects, including strange hybrids, and those pictures feel close to hallucination.
+        The work that followed is one investigation. How does a trained network represent an object?
+        What happens if two encodings are mixed and turned back into an image? And when does language
+        become the thing that steers that mix?
+      </p>
+      <p>
+        The pages below are a series of explorations. Each one uses the figures and logs saved in the
+        original class notebooks. Those outputs are the historical record. The current package keeps
+        the same experiments runnable. It has not retrained them.
+      </p>
+    </section>
+    <section class="series" aria-label="Exploration series">
+      <a class="card" href="explorations/01-question.html"><strong>1. The question</strong><span>Imaginary objects, image space, and why mixing is a useful probe.</span></a>
+      <a class="card" href="explorations/02-synthetic-mix.html"><strong>2. Synthetic mix</strong><span>Encode two drawn shapes, blend the CLIP vectors, decode the result.</span></a>
+      <a class="card" href="explorations/03-clip-decoder.html"><strong>3. CLIP decoder</strong><span>SLERP between STL-10 class embeddings and reconstruct the path.</span></a>
+      <a class="card" href="explorations/04-gan.html"><strong>4. GAN critic</strong><span>Add an adversarial loss on top of CLIP reconstruction, then watch one run collapse.</span></a>
+      <a class="card" href="explorations/05-diffusion.html"><strong>5. Diffusion</strong><span>Condition a small DDPM on CLIP and interpolate while denoising.</span></a>
+      <a class="card" href="explorations/06-vae.html"><strong>6. VAE latents</strong><span>Leave CLIP and mix two COCO images in a learned latent space.</span></a>
+      <a class="card" href="explorations/07-vq.html"><strong>7. Discrete latents</strong><span>A VQ compressor and latent diffusion attempt that stopped at GPU memory.</span></a>
+      <a class="card" href="explorations/08-language.html"><strong>8. Language</strong><span>Why text became the control for steering a mix.</span></a>
+      <a class="card" href="explorations/09-controlnet.html"><strong>9. ControlNet</strong><span>Open depth-conditioned diffusion, used to restyle a room while keeping layout.</span></a>
+      <a class="card" href="explorations/10-sdxl.html"><strong>10. SDXL</strong><span>Open SDXL img2img, used to study prompt-driven style mixing over several passes.</span></a>
+      <a class="card" href="explorations/11-vgg.html"><strong>11. VGG</strong><span>Classical neural style transfer: content from one image, texture from another network’s features.</span></a>
+      <a class="card" href="explorations/12-remainder.html"><strong>12. What remained</strong><span>What small text-conditioned models still could not do with chimeric concepts.</span></a>
+    </section>
+  </main>
+  <footer class="site-footer" data-footer></footer>
+</body>
+</html>
