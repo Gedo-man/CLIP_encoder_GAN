@@ -1,0 +1,8 @@
+content_path: assets/samples/content.png
+style_path: assets/samples/style.png
+output_path: outputs/vgg_style/style_transfer_result.jpg
+img_size: 512
+steps: 400
+content_weight: 1.5
+style_weight: 100000000.0
+prefer_cuda: true

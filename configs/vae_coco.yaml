@@ -1,0 +1,16 @@
+data_root: data/vae_morph
+img_size: 256
+latent_dim: 256
+base_ch: 64
+epochs: 10
+batch_size: 32
+lr: 0.001
+val_split: 0.05
+beta: 1.0
+max_items: 5000
+resume: true
+num_workers: 2
+blend_alpha: 0.6
+seed: 42
+checkpoint_dir: checkpoints/vae_coco
+output_dir: outputs/vae_coco

@@ -1,0 +1,19 @@
+data_root: data
+img_size: 64
+batch_size: 16
+lr: 0.0002
+epochs: 15
+timesteps: 500
+embed_dim: 512
+use_amp: true
+print_every: 50
+resume: true
+download: true
+num_workers: 2
+blend_steps: 8
+seed: 42
+output_dir: outputs/clip_diffusion_stl10
+checkpoint_dir: checkpoints/clip_diffusion_stl10
+pairs:
+  - [0, 8]
+  - [4, 2]

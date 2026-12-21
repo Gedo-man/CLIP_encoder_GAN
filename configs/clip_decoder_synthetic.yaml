@@ -1,0 +1,10 @@
+dataset: synthetic
+img_size: 64
+num_samples: 2000
+batch_size: 64
+lr: 0.0001
+epochs: 10
+embed_dim: 512
+blend_steps: 5
+seed: 42
+output_dir: outputs/clip_decoder_synthetic

@@ -1,0 +1,14 @@
+content_path: assets/samples/content.png
+output_dir: outputs/sdxl_style
+model_id: stabilityai/stable-diffusion-xl-base-1.0
+style_prompt: van Gogh style painting, brush strokes, vivid colors
+negative_prompt: blurry, distorted, mutated, low detail
+strength_pass1: 0.1
+strength_pass2: 0.7
+strength_pass3: 0.8
+steps_pass1: 130
+steps_pass2: 90
+steps_pass3: 50
+guidance_scale: 12
+seed: 42
+resolutions: [1024, 768, 640, 512]

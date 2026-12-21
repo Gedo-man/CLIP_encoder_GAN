@@ -1,0 +1,10 @@
+input_image: assets/samples/room.png
+prompt: modern luxury living room with warm wood tones and natural light
+output_path: outputs/interior_controlnet/final_interior.png
+controls: [depth]
+midas_model: DPT_Hybrid
+sd_model: runwayml/stable-diffusion-v1-5
+map_size: [512, 512]
+steps: 20
+guidance_scale: 7.5
+deeplab_variant: resnet50

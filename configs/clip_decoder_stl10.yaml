@@ -1,0 +1,17 @@
+dataset: stl10
+data_root: data
+img_size: 96
+batch_size: 64
+lr: 0.001
+epochs: 10
+embed_dim: 512
+blend_steps: 10
+download: true
+num_workers: 2
+seed: 42
+output_dir: outputs/clip_decoder_stl10
+pairs:
+  - [0, 8]
+  - [4, 2]
+  - [1, 0]
+  - [6, 9]
