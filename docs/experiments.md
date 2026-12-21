@@ -25,7 +25,7 @@ Default epoch counts match the notebook runs that actually executed when those e
 | Three-pass SDXL img2img | `configs/sdxl_style.yaml` | `scripts/run_sdxl_style.py` | `legacy/StableDiffusion_pipeline.ipynb` final cell |
 | VGG19 neural style transfer | `configs/vgg_style.yaml` | `scripts/run_vgg_style.py` | `legacy/vgg19.ipynb` |
 
-Original Colab photo paths (`rooms_1.jpg`, `/content/cat.jpg`, and similar) were never committed. Demo inputs under `assets/samples/` are generated placeholders so the CLIs have a path to run. Replace them with the original photos to compare against class outputs.
+Original Colab photo paths (`rooms_1.jpg`, `/content/cat.jpg`, and similar) were never committed. Demo inputs under `assets/samples/` are generated placeholders so the CLIs have a path to run.
 
 ## Implementation notes versus the notebooks
 

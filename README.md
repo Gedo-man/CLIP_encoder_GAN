@@ -68,7 +68,7 @@ pytest -q
 - Default STL-10 training uses the 5,000-image labeled train split, as in the notebooks.
 - COCO downloads are large (val2017 plus annotations).
 - SDXL at 1024px may not fit in 8 GB VRAM; the script falls back through smaller square sizes.
-- Sample images in `assets/samples/` are placeholders. The original class photos were never in the repository, so pixel-level comparison to Colab outputs is not possible.
-- Full numeric reproduction of notebook losses is not expected across PyTorch versions and devices. Compare trends, output layout, and metrics in `docs/reproduction.md`.
+- Sample images in `assets/samples/` are placeholders. The original class photos were never in the repository.
+- This rewrite keeps the same experiments and entry points. It does not retrain models or claim the original notebook metrics.
 
 See [`docs/experiments.md`](docs/experiments.md) for the mapping from notebooks to configs.
