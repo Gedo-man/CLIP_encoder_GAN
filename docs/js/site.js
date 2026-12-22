@@ -31,7 +31,7 @@ function renderChrome() {
           <a href="${root}index.html">Explorations</a>
           <a href="${root}code.html">Code</a>
           <a href="${root}references.html">References</a>
-          <a href="https://github.com/ak-kalashnikov/CLIP_encoder_GAN">GitHub</a>
+          <a href="https://github.com/Gedo-man/CLIP_encoder_GAN">GitHub</a>
         </nav>
       </div>`;
   }
