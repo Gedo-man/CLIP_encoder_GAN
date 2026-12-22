@@ -3,45 +3,165 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mixing images · Fall 2025 computer vision explorations</title>
-  <link rel="stylesheet" href="css/site.css">
-  <script src="js/site.js" defer></script>
+  <title>CLIP_encoder_GAN</title>
+  <meta name="description" content="Mixing two images inside a neural network and turning the mix back into a picture: what worked and what failed.">
+  <meta name="author" content="Gedo-man">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CLIP_encoder_GAN">
+  <meta property="og:description" content="Mixing two images inside a neural network and turning the mix back into a picture: what worked and what failed.">
+  <meta property="og:url" content="https://gedo-man.github.io/CLIP_encoder_GAN/">
+  <meta property="og:image" content="https://gedo-man.github.io/CLIP_encoder_GAN/images/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- always light, unless the visitor has pressed the Dark button -->
+  <script>document.documentElement.dataset.theme = (() => { try { return localStorage.getItem("theme"); } catch {} })() || "light";</script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="site.js"></script>
 </head>
 <body>
-  <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" data-header></header>
-  <main id="content" class="wrap">
-    <section class="hero">
-      <p class="kicker">Fall 2025 computer vision course project</p>
-      <h1>How do image models mix two objects?</h1>
-      <p class="lede">
-        This project started from a simple curiosity: generative models can invent pictures that look
-        like objects, including strange hybrids, and those pictures feel close to hallucination.
-        The work that followed is one investigation. How does a trained network represent an object?
-        What happens if two encodings are mixed and turned back into an image? And when does language
-        become the thing that steers that mix?
-      </p>
-      <p>
-        The pages below are a series of explorations. Each one uses the figures and logs saved in the
-        original class notebooks. Those outputs are the historical record. The current package keeps
-        the same experiments runnable. It has not retrained them.
-      </p>
-    </section>
-    <section class="series" aria-label="Exploration series">
-      <a class="card" href="explorations/01-question.html"><strong>1. The question</strong><span>Imaginary objects, image space, and why mixing is a useful probe.</span></a>
-      <a class="card" href="explorations/02-synthetic-mix.html"><strong>2. Synthetic mix</strong><span>Encode two drawn shapes, blend the CLIP vectors, decode the result.</span></a>
-      <a class="card" href="explorations/03-clip-decoder.html"><strong>3. CLIP decoder</strong><span>SLERP between STL-10 class embeddings and reconstruct the path.</span></a>
-      <a class="card" href="explorations/04-gan.html"><strong>4. GAN critic</strong><span>Add an adversarial loss on top of CLIP reconstruction, then watch one run collapse.</span></a>
-      <a class="card" href="explorations/05-diffusion.html"><strong>5. Diffusion</strong><span>Condition a small DDPM on CLIP and interpolate while denoising.</span></a>
-      <a class="card" href="explorations/06-vae.html"><strong>6. VAE latents</strong><span>Leave CLIP and mix two COCO images in a learned latent space.</span></a>
-      <a class="card" href="explorations/07-vq.html"><strong>7. Discrete latents</strong><span>A VQ compressor and latent diffusion attempt that stopped at GPU memory.</span></a>
-      <a class="card" href="explorations/08-language.html"><strong>8. Language</strong><span>Why text became the control for steering a mix.</span></a>
-      <a class="card" href="explorations/09-controlnet.html"><strong>9. ControlNet</strong><span>Open depth-conditioned diffusion, used to restyle a room while keeping layout.</span></a>
-      <a class="card" href="explorations/10-sdxl.html"><strong>10. SDXL</strong><span>Open SDXL img2img, used to study prompt-driven style mixing over several passes.</span></a>
-      <a class="card" href="explorations/11-vgg.html"><strong>11. VGG</strong><span>Classical neural style transfer: content from one image, texture from another network’s features.</span></a>
-      <a class="card" href="explorations/12-remainder.html"><strong>12. What remained</strong><span>What small text-conditioned models still could not do with chimeric concepts.</span></a>
-    </section>
-  </main>
-  <footer class="site-footer" data-footer></footer>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="top"><nav aria-label="Pages">
+    <a class="brand" href="index.html">CLIP_encoder_GAN</a>
+    <a href="index.html" aria-current="page">Overview</a>
+    <a href="https://github.com/Gedo-man/CLIP_encoder_GAN">Code</a>
+    <button class="theme" type="button">Dark</button>
+  </nav></header>
+  <div class="page">
+    <aside class="toc" aria-label="On this page"><ol>
+      <li><a href="#abstract">Abstract</a></li>
+      <li><a href="#question">Question</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#results">Results: mixing</a></li>
+      <li><a href="#restyling">Results: restyling</a></li>
+      <li><a href="#limits">Limits</a></li>
+      <li><a href="#reproduce">Reproduce it</a></li>
+      <li><a href="#cite">Cite</a></li>
+    </ol></aside>
+    <main id="main">
+      <div class="title">
+        <h1>Mixing images inside neural networks</h1>
+        <p class="lead">Two images are turned into numbers, the numbers are mixed, and a network turns the mix back into a picture. Then large pretrained models are used to restyle photos.</p>
+        <p class="byline">Gedo-man. Computer vision class, fall 2025</p>
+        <p class="links"><a class="button main" href="https://github.com/Gedo-man/CLIP_encoder_GAN">Code</a><a class="button" href="#results">Results</a><a class="button" href="#limits">Limits</a></p>
+      </div>
+      <section>
+        <div class="abstract">
+          <h2 id="abstract">Abstract</h2>
+          <p>Small networks were trained to rebuild images from CLIP embeddings or from their own compressed form, and then asked for the image halfway between two inputs. Mixing the numbers was easy. Turning them back into a clear picture was not: the results were blurry, noisy or blank. Large pretrained models (Stable Diffusion with ControlNet, and SDXL) gave clear pictures when steered by a text prompt, but they did not always keep the subject.</p>
+        </div>
+      </section>
+      <section>
+        <h2 id="question">Question</h2>
+        <p>Image models can draw things that were never photographed. If a network has learned what an airplane and a ship are, what does it draw halfway between them: a blend of two objects, a blur of colours, or something else?</p>
+      </section>
+      <section>
+        <h2 id="method">Method</h2>
+        <p>An encoder turns an image into a list of numbers. Two such lists are mixed, and a decoder turns the result back into an image. Most runs here mix along the arc between the two lists, which is called spherical interpolation (SLERP). For lists <math><mi>a</mi></math> and <math><mi>b</mi></math> with the angle <math><mi>θ</mi></math> between them, and a mix <math><mi>t</mi></math> from 0 to 1:</p>
+        <div class="eq"><math display="block"><mfrac><mrow><mi>sin</mi><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><mrow><mi>sin</mi><mi>θ</mi></mrow></mfrac><mi>a</mi><mo>+</mo><mfrac><mrow><mi>sin</mi><mo stretchy="false">(</mo><mi>t</mi><mi>θ</mi><mo stretchy="false">)</mo></mrow><mrow><mi>sin</mi><mi>θ</mi></mrow></mfrac><mi>b</mi></math></div>
+        <div class="table"><table>
+          <caption><b>Table 1.</b> The experiments.</caption>
+          <thead><tr><th>Experiment</th><th>Images</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>CLIP decoder</td><td>Drawn shapes, then STL-10</td><td>Rebuilds an image from its 512 CLIP numbers</td></tr>
+            <tr><td>CLIP decoder with a GAN</td><td>STL-10</td><td>Adds a second network that judges whether the image looks real</td></tr>
+            <tr><td>CLIP-guided diffusion</td><td>STL-10</td><td>Removes noise step by step, guided by the CLIP numbers</td></tr>
+            <tr><td>VAE</td><td>COCO</td><td>Learns its own compressed form instead of using CLIP</td></tr>
+            <tr><td>ControlNet</td><td>One room photo</td><td>Redraws the room from a depth map and a prompt</td></tr>
+            <tr><td>SDXL</td><td>Photos</td><td>Repaints a photo in two or three passes from a prompt</td></tr>
+            <tr><td>VGG19 style transfer</td><td>Two photos</td><td>Copies the texture of one image onto another</td></tr>
+          </tbody>
+        </table></div>
+        <p>CLIP is OpenCLIP ViT-B-32 and is never trained here. The STL-10 runs use its 5,000 labelled training images.</p>
+        <p class="source">Which notebook and script belong to which experiment: <a href="https://github.com/Gedo-man/CLIP_encoder_GAN/blob/main/docs/experiments.md">experiments.md</a></p>
+      </section>
+      <section>
+        <h2 id="results">Results: mixing</h2>
+        <h3>Drawn shapes</h3>
+        <p>The first decoder was trained on simple 64 × 64 shapes for 10 epochs. Its loss fell from 1.71 to 0.94, but the decoded images were almost black.</p>
+        <figure><img src="figures/01-synthetic-clip-blend.png" alt="Five nearly black squares" loading="lazy"><figcaption><b>Figure 1.</b> The decoded mixes from one shape to another.</figcaption></figure>
+        <h3>Photos from CLIP embeddings</h3>
+        <p>On STL-10, the average loss was 0.57 in the last of 10 epochs. The decoder kept the main colours and a rough shape, but no detail.</p>
+        <figure><img src="figures/02-stl10-decoder-slerp.png" alt="Four rows of blurry images: airplane to ship, deer to car, bird to airplane, horse to truck" loading="lazy"><figcaption><b>Figure 2.</b> Decoder only. Each row goes from one class to another.</figcaption></figure>
+        <h3>Adding a GAN</h3>
+        <p>With a second network judging the images, 20 epochs gave sharper edges and stronger colours. The objects are still hard to recognise.</p>
+        <figure><img src="figures/03-gan-slerp.png" alt="The same four class pairs with sharper but broken-up textures" loading="lazy"><figcaption><b>Figure 3.</b> Decoder with a GAN, on the same class pairs as Figure 2.</figcaption></figure>
+        <p>A second GAN script gave nearly the same swirl for every pair of classes.</p>
+        <figure><img src="figures/04-gan-script-slerp.png" alt="Four rows of similar swirling patterns" loading="lazy"><figcaption><b>Figure 4.</b> The second GAN script. The pattern hardly changes with the class.</figcaption></figure>
+        <h3>Diffusion</h3>
+        <p>A small diffusion model was trained for 15 epochs with 500 noise steps. Its average loss in the last epoch was 0.05. The samples have plausible colours but few clear objects.</p>
+        <figure><img src="figures/05-diffusion-blends.png" alt="Two rows of pale, washed-out images" loading="lazy"><figcaption><b>Figure 5.</b> Diffusion samples from airplane to ship and from deer to car.</figcaption></figure>
+        <figure><img src="figures/07-diffusion-ship-denoise.png" alt="Noise slowly turning into a pale blue image with a dark shape" loading="lazy"><figcaption><b>Figure 6.</b> One sample for the class ship, from pure noise to the last steps.</figcaption></figure>
+        <p>Two later versions of the script did not do better. The last one produced only saturated patterns.</p>
+        <figure><img src="figures/09-diffusion-last.png" alt="Five squares with bright grid-like patterns" loading="lazy"><figcaption><b>Figure 7.</b> The last version of the diffusion script.</figcaption></figure>
+        <h3>VAE</h3>
+        <p>A VAE was trained on 5,000 COCO images. Its validation loss fell from 0.32 to 0.29, but every image came back as nearly the same grey picture, so there was nothing useful to mix.</p>
+        <figure style="max-width:24rem;margin-inline:auto"><img src="figures/10-vae-reconstructions.png" alt="Four COCO photos next to four grey rectangles" loading="lazy"><figcaption><b>Figure 8.</b> COCO photos (left) and what the VAE rebuilt (right).</figcaption></figure>
+        <p>Another attempt, a VQ compressor followed by latent diffusion, ran out of memory on a 4 GB GPU before finishing its first epoch.</p>
+      </section>
+      <section>
+        <h2 id="restyling">Results: restyling</h2>
+        <h3>A room, with ControlNet</h3>
+        <p>MiDaS estimated a depth map from a photo of a bedroom. Stable Diffusion 1.5 with a depth ControlNet then drew a new room from that map. The prompt was "modern luxury living room with warm wood tones and natural light". The layout stayed close, and so did the bed, although the prompt asked for a living room.</p>
+        <figure><img src="figures/11-controlnet-interior.png" alt="A bright bedroom photo next to a generated bedroom in brown wood" loading="lazy"><figcaption><b>Figure 9.</b> The photo (left) and the generated room (right).</figcaption></figure>
+        <h3>Photos, with SDXL</h3>
+        <p>SDXL repainted a photo several times with the prompt "van Gogh style painting, brush strokes, vivid colors". The first pass changes little (strength 0.1). The second and third change much more (0.7 and 0.8).</p>
+        <div class="gallery">
+          <figure><img src="figures/16-sdxl-lake3-pass1.png" alt="A lake with pink trees, like a photo" loading="lazy" width="481" height="504"><figcaption>Pass 1</figcaption></figure>
+          <figure><img src="figures/17-sdxl-lake3-pass2.png" alt="The lake as a painting" loading="lazy" width="481" height="504"><figcaption>Pass 2</figcaption></figure>
+          <figure><img src="figures/18-sdxl-lake3-pass3.png" alt="The lake as a painting with a swirling night sky" loading="lazy" width="481" height="504"><figcaption>Pass 3</figcaption></figure>
+        </div>
+        <p class="note"><b>Figure 10.</b> A lake after each of three passes. The trees and the shoreline stay in place while the style changes.</p>
+        <p>The same settings did not always keep the subject. A photo of a cat became a painting of a dog in the second pass, and a different cat in the third.</p>
+        <div class="gallery">
+          <figure><img src="figures/19-sdxl-cat-pass1.png" alt="A tabby cat sitting on a stone" loading="lazy" width="481" height="504"><figcaption>Pass 1</figcaption></figure>
+          <figure><img src="figures/20-sdxl-cat-pass2.png" alt="A painting of a brown dog" loading="lazy" width="481" height="504"><figcaption>Pass 2</figcaption></figure>
+          <figure><img src="figures/21-sdxl-cat-pass3.png" alt="A painting of a long-haired cat" loading="lazy" width="481" height="504"><figcaption>Pass 3</figcaption></figure>
+        </div>
+        <p class="note"><b>Figure 11.</b> A cat after each of three passes.</p>
+        <h3>Style transfer with VGG19</h3>
+        <p>This older method changes the pixels of a photo until its texture statistics match a style image. After 400 steps the outline of the cat was kept, but the colours were far outside the normal range.</p>
+        <figure style="max-width:24rem;margin-inline:auto"><img src="figures/22-vgg-output.png" alt="A yellow-green cat outline on a background of saturated colours" loading="lazy"><figcaption><b>Figure 12.</b> The saved VGG19 result.</figcaption></figure>
+      </section>
+      <section>
+        <h2 id="limits">Limits</h2>
+        <ul>
+          <li>Results were judged by eye. No image quality score was measured.</li>
+          <li>The small models were trained for 9 to 20 epochs, on a CPU or a small GPU.</li>
+          <li>The loss values come from different formulas, so they cannot be compared between experiments.</li>
+          <li>The code was later rewritten as a package. The package has not been used to train these models again, so its results may differ.</li>
+          <li>The original photos for the restyling runs are not in the repository. The sample images there are placeholders.</li>
+        </ul>
+      </section>
+      <section>
+        <h2 id="reproduce">Reproduce it</h2>
+        <p>You need Python 3.10 or newer. A CUDA GPU is strongly recommended.</p>
+        <pre><code>git clone https://github.com/Gedo-man/CLIP_encoder_GAN.git
+cd CLIP_encoder_GAN
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install --upgrade pip
+pip install -e ".[dev]"
+pytest -q
+python scripts/train_clip_decoder.py --config configs/clip_decoder_stl10.yaml</code></pre>
+        <p>The other commands are in the <a href="https://github.com/Gedo-man/CLIP_encoder_GAN#readme">README</a>.</p>
+        <h3>Models and data used</h3>
+        <ul>
+          <li>CLIP: Radford et al., 2021, through OpenCLIP.</li>
+          <li>STL-10: Coates, Ng and Lee, 2011. COCO: Lin et al., 2014.</li>
+          <li>ControlNet: Zhang, Rao and Agrawala, 2023. SDXL: Podell et al., 2023.</li>
+          <li>Neural style transfer: Gatys, Ecker and Bethge, 2016.</li>
+        </ul>
+      </section>
+      <section>
+        <h2 id="cite">Cite</h2>
+        <pre><code>@software{clip_encoder_gan,
+  title  = {CLIP_encoder_GAN},
+  author = {Gedo-man},
+  year   = {2025},
+  url    = {https://github.com/Gedo-man/CLIP_encoder_GAN}
+}</code></pre>
+      </section>
+    </main>
+  </div>
+  <footer><p>Class work. All numbers and pictures come from the saved outputs of the <a href="https://github.com/Gedo-man/CLIP_encoder_GAN/tree/main/legacy">original notebooks</a>.</p></footer>
 </body>
 </html>
