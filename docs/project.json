@@ -1,0 +1,37 @@
+{
+  "slug": "CLIP_encoder_GAN",
+  "name": "Image mixing",
+  "title": "Mixing two images inside a neural network",
+  "summary": "Two images are turned into numbers, the numbers are mixed, and a network draws the result. Large pretrained models are then used to restyle photos.",
+  "result": "The small models gave blurry or noisy mixes. Pretrained models gave clear pictures.",
+  "links": {
+    "code": "https://github.com/Gedo-man/CLIP_encoder_GAN",
+    "site": "https://gedo-man.github.io/CLIP_encoder_GAN/"
+  },
+  "skills": [
+    "Python",
+    "PyTorch",
+    "CLIP",
+    "GAN",
+    "Diffusion models"
+  ],
+  "date": "Fall 2025",
+  "sections": [
+    {
+      "title": "How it works",
+      "body": "CLIP turns each image into 512 numbers. Two sets are mixed, and a decoder, a GAN or a diffusion model turns the mix back into a picture."
+    },
+    {
+      "title": "Observed",
+      "body": "The decoder kept colours and rough shapes. The GAN gave sharper edges, but the objects were still hard to recognise."
+    },
+    {
+      "title": "Not solved yet",
+      "body": "Results were judged by eye, with no quality score. SDXL did not always keep the subject: in one test a cat became a dog."
+    }
+  ],
+  "cover": {
+    "src": "images/preview.png",
+    "alt": "Four rows of blurry images that change from one object to another"
+  }
+}
