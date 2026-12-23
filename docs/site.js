@@ -1,4 +1,4 @@
-/** Light/dark switch, "you are here" in the contents list, copy buttons, galleries and videos. */
+/** TL;DR from project.json, light/dark switch, "you are here" in the contents list, copy buttons, galleries and videos. */
 const root = document.documentElement;
 const button = document.querySelector(".theme");
 const name = () => (button.textContent = root.dataset.theme === "dark" ? "Light" : "Dark");
@@ -67,4 +67,27 @@ for (const gallery of document.querySelectorAll(".gallery")) {
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const watch = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => (isIntersecting ? target.play().catch(() => {}) : target.pause())), { threshold: 0.5 });
   document.querySelectorAll("video[data-autoplay]").forEach((video) => watch.observe(video));
+}
+
+/* the TL;DR box is filled from project.json, so the text is written once */
+const tldr = document.querySelector(".tldr");
+if (tldr) {
+  const add = (tag, text, bold) => {
+    const el = document.createElement(tag);
+    if (bold) el.append(Object.assign(document.createElement("b"), { textContent: `${bold} ` }));
+    el.append(text);
+    tldr.append(el);
+    return el;
+  };
+  try {
+    const answer = await fetch("project.json");
+    if (!answer.ok) throw new Error(answer.status);
+    const card = await answer.json();
+    add("p", card.summary);
+    add("p", card.result, "Result.");
+    for (const { title, body } of card.sections ?? []) add("p", body, `${title}.`);
+    if (card.skills?.length) add("p", card.skills.join(", ")).className = "note";
+  } catch {
+    add("p", "The summary could not be loaded. The details are below.");
+  }
 }
