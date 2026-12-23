@@ -6,7 +6,6 @@ import argparse
 from pathlib import Path
 
 import torch
-from PIL import Image
 
 from clip_encoder_gan.config import load_config
 from clip_encoder_gan.device import get_device

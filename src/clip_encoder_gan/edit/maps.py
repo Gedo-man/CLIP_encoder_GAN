@@ -86,16 +86,6 @@ def canny_map(image: Image.Image, out_size: tuple[int, int], low: int = 100, hig
 
 def voc_to_ade_proxy(label: int) -> int:
     """Map a few VOC classes that appear in rooms onto ADE20K ids used by ControlNet-seg."""
-    mapping = {
-        0: 0,    # background -> wall-ish
-        5: 0,    # bottle ignore
-        9: 19,   # chair -> chair
-        11: 15,  # dining table -> table? ADE table is 15? keep conservative
-        15: 7,   # person? skip
-        16: 23,  # potted plant
-        18: 7,   # sofa? VOC sofa=18? VOC: 18 sofa, 9 chair, 11 diningtable, 20 tv
-        20: 22,  # tv
-    }
     # VOC names: 9 chair, 11 diningtable, 16 pottedplant, 18 sofa, 20 tvmonitor
     voc = {9: 19, 11: 15, 16: 17, 18: 23, 20: 22}
     return voc.get(label, 0)
