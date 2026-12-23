@@ -1,7 +1,5 @@
 # CLIP_encoder_GAN
 
-**Live website:** https://gedo-man.github.io/CLIP_encoder_GAN/
-
 Computer-vision experiments from a fall 2025 class, rewritten as a Python package.
 
 Two clusters:

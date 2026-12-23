@@ -11,7 +11,6 @@ import zipfile
 from pathlib import Path
 
 import numpy as np
-import torch
 from PIL import Image, ImageDraw
 from torch.utils.data import DataLoader, Dataset
 from torchvision import datasets, transforms as T
@@ -27,7 +26,7 @@ ANIMAL_KEYWORDS = {
 
 
 class SyntheticShapes(Dataset):
-    """Random rectangles and ellipses, matching the original 64x64 demo."""
+    """Random rectangles and ellipses, matching the original 64x64 images."""
 
     def __init__(self, size: int = 64, num_samples: int = 2000, seed: int | None = None) -> None:
         self.size = size
