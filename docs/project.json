@@ -2,32 +2,32 @@
   "slug": "CLIP_encoder_GAN",
   "name": "Image mixing",
   "title": "Mixing two images inside a neural network",
-  "summary": "Two images are turned into numbers, the numbers are mixed, and a network draws the result. Large pretrained models are then used to restyle photos.",
-  "result": "The small models gave blurry or noisy mixes. Pretrained models gave clear pictures.",
+  "summary": "If a network has learned what an airplane and a ship look like, what does it draw halfway between them? This class project from fall 2025 turns two images into numbers, mixes the numbers, and has a network draw the result. A second part uses large pretrained models to restyle photos.",
+  "result": "Small models gave blurry mixes; Stable Diffusion restyled photos clearly. Judged by eye.",
   "links": {
     "code": "https://github.com/Gedo-man/CLIP_encoder_GAN",
     "site": "https://gedo-man.github.io/CLIP_encoder_GAN/"
   },
   "skills": [
-    "Python",
-    "PyTorch",
-    "CLIP",
+    "Computer vision",
+    "Diffusion models",
     "GAN",
-    "Diffusion models"
+    "CLIP",
+    "PyTorch"
   ],
   "date": "Fall 2025",
   "sections": [
     {
       "title": "How it works",
-      "body": "CLIP turns each image into 512 numbers. Two sets are mixed, and a decoder, a GAN or a diffusion model turns the mix back into a picture."
+      "body": "CLIP, a pretrained model, turns each image into 512 numbers. Two sets are mixed, and a decoder, a GAN or a small diffusion model turns the mix back into a picture. For restyling, Stable Diffusion models redraw a photo from a written prompt."
     },
     {
       "title": "Observed",
-      "body": "The decoder kept colours and rough shapes. The GAN gave sharper edges, but the objects were still hard to recognise."
+      "body": "The decoder kept colours and rough shapes. The GAN gave sharper edges, but the objects were still hard to recognise. The small diffusion model gave plausible colours and few clear objects. A separate VAE returned almost the same grey picture for every image. Restyling kept the layout of a room and a lake."
     },
     {
       "title": "Not solved yet",
-      "body": "Results were judged by eye, with no quality score. SDXL did not always keep the subject: in one test a cat became a dog."
+      "body": "No image quality score was measured. The small models were trained for only 9 to 20 epochs. Restyling did not always keep the subject: in one test a cat became a dog. The code was later rewritten, and the models have not been trained again with it."
     }
   ],
   "cover": {
